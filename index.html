@@ -165,7 +165,7 @@ form button{background:var(--red);color:#260b12;font-weight:800}
 </div>
 <div class="g-impostore" hidden>
 <h3>Inizio</h3>
-<ul><li>Tutti ricevono la stessa parola segreta, tranne l’impostore.</li><li>L’impostore sa solo di esserlo. Con l’indizio attivo riceve anche un piccolo aiuto.</li></ul>
+<ul><li>Tutti ricevono la stessa parola segreta, tranne l’impostore.</li><li>L’impostore vede solo la categoria. Con l’indizio attivo riceve anche un piccolo aiuto.</li></ul>
 <h3>Giro</h3>
 <ol><li>Comincia il giocatore scelto dal sito, poi si va in cerchio.</li><li>A turno ognuno dice una sola parola collegata a quella segreta: abbastanza chiara per farsi credere, non tanto da svelarla.</li><li>L’impostore finge di conoscerla.</li><li>Si fanno quanti giri volete.</li></ol>
 <h3>Voto</h3>
@@ -231,7 +231,7 @@ dialog>div{height:100%}
 dialog svg{width:min(52vw,210px);height:min(52vw,210px);margin:0 auto;color:var(--moon)}
 #who{font-size:50px;overflow-wrap:anywhere}
 #role{font-size:clamp(38px,12vw,54px);overflow-wrap:anywhere}#role.w{margin-bottom:0}
-#lab,#help{margin:0;font-size:20px;color:var(--soft)}#help{margin-bottom:auto;min-height:30px}
+#lab,#help{margin:0;font-size:20px;color:var(--soft)}#help{white-space:pre-line;margin-bottom:auto;min-height:30px}
 </style>
 <dialog id="card" aria-label="Ruolo segreto"><div>
 <div id="ask"><h2 id="who"></h2><button class="main" id="show">Mostra il mio ruolo</button><button class="text" id="no">Non sono io</button></div>
@@ -358,7 +358,7 @@ document.querySelectorAll('#cats button').forEach(b=>b.onclick=()=>{const c=b.te
 $('go').onclick=()=>go('night');
 $('show').onclick=()=>{const d=s.deal[cur],bad=d==='impostore';$('role').className=lupus()?'':'w';
  if(lupus()){$('icon').innerHTML=ROLES[d].icon;$('role').textContent=ROLES[d].one}
- else{$('lab').textContent=bad?'Tu sei':'La parola è';$('role').textContent=bad?'Impostore':s.word;$('help').textContent=bad?(s.hint?(s.help?'Indizio: '+s.help:'Nessun indizio'):''):s.cat}
+ else{$('lab').textContent=bad?'Tu sei':'La parola è';$('role').textContent=bad?'Impostore':s.word;$('help').textContent='Categoria: '+s.cat+(bad&&s.hint?'\n'+(s.help?'Indizio: '+s.help:'Nessun indizio'):'')}
  $('help').hidden=$('lab').hidden=lupus();
  $('ask').hidden=true;$('told').hidden=false;shownAt=Date.now();$('role').focus()};
 $('no').onclick=close;
